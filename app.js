@@ -949,6 +949,7 @@ function exportBackup() {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   S.settings.lastBackup = Date.now(); save();
+  if (route === "home") render();
   toast("اتنزلت النسخة");
 }
 function importBackup(file) {
