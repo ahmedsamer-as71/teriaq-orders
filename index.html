@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12080c">
+<title>ترياق العود · الأوردرات والشحن</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="الأوردرات والشحن">
+<style>
+:root{
+  --bg:#0e0709; --bg2:#160b10; --card:#1d1016; --card2:#27141c; --card3:#311a23;
+  --line:rgba(255,255,255,.08); --line2:rgba(217,185,120,.22);
+  --gold:#d9b978; --gold2:#b8935a; --text:#f6ede7; --muted:#a9968d; --muted2:#7d6c66;
+  --green:#4fbf8b; --red:#e2685f; --amber:#e0a94a; --blue:#6fa8dc;
+  --r:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 80% -10%, #2a121b 0%, transparent 60%), var(--bg);
+  color:var(--text); font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px; line-height:1.65; min-height:100vh; padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,h4{margin:0; font-weight:700; letter-spacing:-.2px}
+h2{font-size:20px} h3{font-size:16px}
+p{margin:0}
+button,input,select,textarea{font-family:inherit; font-size:15px; color:inherit}
+a{color:var(--gold)}
+.hidden{display:none !important}
+.muted{color:var(--muted); font-size:12.5px; line-height:1.6}
+.mono{font-variant-numeric:tabular-nums}
+.wrap{max-width:960px; margin:0 auto; padding:0 14px}
+
+/* header */
+.syncdot{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);letter-spacing:.3px}
+.syncdot.ok{color:var(--green)} .syncdot.busy{color:var(--amber)} .syncdot.err{color:var(--red)}
+.syncdot.demo{color:var(--amber)} .syncdot.off{color:var(--muted2)}
+header.top{position:sticky; top:0; z-index:40; background:rgba(14,7,9,.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+.topin{max-width:960px; margin:0 auto; padding:10px 14px; display:flex; align-items:center; gap:11px}
+.logo{width:96px; height:44px; border-radius:11px; object-fit:contain; background:#160c11; padding:3px; border:1px solid var(--line2); flex:0 0 auto}
+.brand{display:flex; flex-direction:column; gap:1px; min-width:0}
+.brand b{font-size:15px; letter-spacing:.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brand span{font-size:10.5px; color:var(--muted); letter-spacing:.4px}
+.top-actions{margin-inline-start:auto; display:flex; gap:6px}
+.iconbtn{width:38px;height:38px;border-radius:12px;background:var(--card); border:1px solid var(--line); display:grid;place-items:center; cursor:pointer; font-size:17px}
+.iconbtn:active{transform:scale(.95)}
+
+/* nav chips */
+nav.tabs{position:sticky; top:64px; z-index:35; background:rgba(14,7,9,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+.tabsin{max-width:960px; margin:0 auto; display:flex; gap:5px; overflow-x:auto; padding:9px 10px; scrollbar-width:none}
+.tabsin::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto; padding:6px 9px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); font-size:12px; cursor:pointer; white-space:nowrap}
+.tab.on{background:linear-gradient(180deg,#3a2029,#2a151d); color:var(--gold); border-color:var(--line2); font-weight:700}
+.tab b{font-weight:700; color:var(--gold); font-size:11px; margin-inline-start:3px}
+
+main{max-width:960px; margin:0 auto; padding:16px 14px 40px}
+
+/* page head */
+.phead{display:flex; align-items:flex-start; gap:10px; margin-bottom:14px}
+.phead .t{flex:1; min-width:0}
+.phead .t h2{margin-bottom:2px}
+.btn{border:1px solid var(--line); background:var(--card2); color:var(--text); padding:10px 15px; border-radius:12px; cursor:pointer; font-size:13.5px; font-weight:700; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; justify-content:center}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(180deg,#e3c689,#c19a56); color:#241109; border-color:#e6cf9c; box-shadow:0 6px 18px rgba(217,185,120,.18)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 11px; font-size:12.5px; border-radius:10px}
+.btn.danger{color:#ffb3ad; border-color:rgba(226,104,95,.35); background:rgba(226,104,95,.1)}
+.btn.ok{color:#b7f0d5; border-color:rgba(79,191,139,.35); background:rgba(79,191,139,.1)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn.wide{width:100%}
+
+/* cards */
+.card{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:var(--r); padding:14px; box-shadow:var(--shadow)}
+.card + .card{margin-top:12px}
+.card-h{display:flex; align-items:center; gap:8px; margin-bottom:10px}
+.card-h h3{flex:1}
+
+/* kpi grid */
+.kpis{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+@media(min-width:620px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:14px; padding:12px 13px; position:relative; overflow:hidden; cursor:pointer}
+.kpi .lab{font-size:11.5px; color:var(--muted); display:flex; align-items:center; gap:5px}
+.kpi .val{font-size:19px; font-weight:700; margin-top:5px; font-variant-numeric:tabular-nums; letter-spacing:-.4px}
+.kpi .sub{font-size:11px; color:var(--muted2); margin-top:2px}
+.kpi.gold .val{color:var(--gold)} .kpi.green .val{color:var(--green)} .kpi.red .val{color:var(--red)} .kpi.blue .val{color:var(--blue)}
+
+/* rows */
+.rows{display:flex; flex-direction:column}
+.row{display:flex; align-items:center; gap:10px; padding:11px 0; border-top:1px solid var(--line); cursor:pointer}
+.row:first-child{border-top:0}
+.row .main{flex:1; min-width:0}
+.row .main b{font-size:14px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.row .main .mini{display:block}
+.row .side{text-align:left; flex:0 0 auto}
+.row .side b{font-size:14px; font-variant-numeric:tabular-nums}
+.thumb{width:36px;height:36px;border-radius:10px;background:var(--card3); display:grid;place-items:center; font-size:13px; flex:0 0 auto; border:1px solid var(--line); font-weight:700; color:var(--gold)}
+
+.pill{display:inline-flex; align-items:center; gap:4px; font-size:10.5px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); background:var(--card3); color:var(--muted)}
+.pill.g{color:#a7ebc9; border-color:rgba(79,191,139,.3); background:rgba(79,191,139,.1)}
+.pill.r{color:#ffb3ad; border-color:rgba(226,104,95,.3); background:rgba(226,104,95,.1)}
+.pill.a{color:#f3d49a; border-color:rgba(224,169,74,.3); background:rgba(224,169,74,.1)}
+.pill.b{color:#b8d8f5; border-color:rgba(111,168,220,.3); background:rgba(111,168,220,.1)}
+.pill.gold{color:#f0d7a4; border-color:var(--line2); background:rgba(217,185,120,.1)}
+
+/* search + filters */
+.search{display:flex; gap:8px; margin-bottom:12px}
+.search input{flex:1; padding:11px 13px; border-radius:13px; border:1px solid var(--line); background:#160c11; color:var(--text); outline:none; font-size:14px}
+.chips{display:flex; gap:7px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); font-size:12px; cursor:pointer; white-space:nowrap}
+.chip.on{background:rgba(217,185,120,.14); color:var(--gold); border-color:var(--line2); font-weight:700}
+
+/* forms */
+label.f{display:block; margin-bottom:11px}
+label.f > span{display:block; font-size:12px; color:var(--muted); margin-bottom:5px}
+label.f > span i{color:var(--red); font-style:normal}
+input[type=text],input[type=number],input[type=date],input[type=tel],input[type=email],input[type=password],select,textarea{
+  width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:#160c11; color:var(--text); outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--line2); box-shadow:0 0 0 3px rgba(217,185,120,.08)}
+input[type=date]{color-scheme:dark}
+textarea{min-height:64px; resize:vertical}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:0 10px}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 10px}
+.hint{font-size:11px; color:var(--muted2); margin-top:-6px; margin-bottom:11px}
+.switch{display:flex; align-items:center; gap:9px; padding:9px 0; font-size:13px; cursor:pointer}
+.switch input{width:20px; height:20px; accent-color:#d9b978; flex:0 0 auto}
+
+/* sheet / modal */
+.modal{position:fixed; inset:0; z-index:100; display:flex; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.62); backdrop-filter:blur(3px)}
+@media(min-width:700px){.modal{align-items:center}}
+.sheet{width:100%; max-width:620px; max-height:92vh; overflow-y:auto; background:linear-gradient(180deg,#241320,#180d12); border:1px solid var(--line2); border-radius:22px 22px 0 0; padding:16px 16px calc(20px + env(safe-area-inset-bottom)); animation:up .18s ease-out}
+@media(min-width:700px){.sheet{border-radius:20px; max-height:88vh}}
+@keyframes up{from{transform:translateY(14px); opacity:.6}to{transform:none; opacity:1}}
+.sheet-h{display:flex; align-items:center; gap:8px; margin-bottom:14px; position:sticky; top:-16px; background:linear-gradient(180deg,#241320,#241320); padding:6px 0 8px; z-index:2}
+.sheet-h h3{flex:1}
+.sheet-f{display:flex; gap:9px; margin-top:6px}
+.sheet-f .btn{flex:1}
+
+/* toast */
+#toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); background:#2a151d; border:1px solid var(--line2); color:var(--text); padding:11px 16px; border-radius:12px; font-size:13px; z-index:200; opacity:0; pointer-events:none; transition:.2s; box-shadow:var(--shadow); max-width:90vw; text-align:center}
+#toast.on{opacity:1; transform:translate(-50%,0)}
+#toast.err{border-color:rgba(226,104,95,.5)}
+
+/* misc */
+.notice{display:flex; gap:9px; padding:11px 12px; border-radius:13px; border:1px solid var(--line2); background:rgba(217,185,120,.06); font-size:12px; color:#e8d5b0; line-height:1.6}
+.notice.info{border-color:rgba(111,168,220,.25); background:rgba(111,168,220,.07); color:#c3dcf2}
+.notice.warn{border-color:rgba(224,169,74,.3); background:rgba(224,169,74,.08); color:#f0d7a4}
+.sep{height:1px; background:var(--line); margin:12px 0}
+.tagline{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+.empty{text-align:center; padding:22px 10px; color:var(--muted2); font-size:13px}
+.mini{font-size:11.5px; color:var(--muted2)}
+.line-item{display:grid; grid-template-columns:1fr 62px 84px 30px; gap:6px; align-items:center; margin-bottom:7px}
+.line-item select,.line-item input{padding:9px 8px; font-size:13px; border-radius:10px}
+.xbtn{background:transparent; border:0; color:var(--muted2); font-size:17px; cursor:pointer; padding:0}
+.totalbar{display:flex; justify-content:space-between; align-items:center; padding:11px 12px; border-radius:12px; background:var(--card3); border:1px solid var(--line); margin:6px 0 12px; font-size:13px}
+.totalbar b{font-size:16px; color:var(--gold)}
+.kv{display:flex; justify-content:space-between; gap:10px; padding:6px 0; font-size:13px; border-bottom:1px dashed rgba(255,255,255,.06)}
+.kv:last-child{border:0}
+.kv b{font-variant-numeric:tabular-nums}
+.kv span:first-child{color:var(--muted)}
+
+/* timeline */
+.tl{position:relative; margin:4px 0 0; padding-inline-start:16px}
+.tl::before{content:""; position:absolute; inset-inline-start:4px; top:6px; bottom:6px; width:2px; background:var(--line)}
+.tl .ev{position:relative; padding:0 0 12px}
+.tl .ev::before{content:""; position:absolute; inset-inline-start:-16px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--muted2); border:2px solid #180d12}
+.tl .ev.on::before{background:var(--gold)}
+.tl .ev b{font-size:13px}
+.tl .ev .mini{display:block}
+
+/* waybill preview on screen */
+.pv{background:#fff; color:#111; border-radius:12px; padding:14px; margin-top:12px; font-family:"Noto Kufi Arabic",system-ui,sans-serif; overflow-x:auto}
+.pv table{width:100%; border-collapse:collapse; font-size:12px}
+.pv th,.pv td{border:1px solid #bbb; padding:5px 6px; text-align:right}
+
+/* footer note */
+.footer-note{text-align:center; color:var(--muted2); font-size:10.5px; margin-top:22px; line-height:1.8}
+
+select{appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%); background-position:calc(0% + 14px) calc(50% + 2px),calc(0% + 19px) calc(50% + 2px); background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+
+/* ====================== البوليصه (الطبع) ====================== */
+#printArea{display:none}
+.sheet-paper{background:#fff; color:#000; font-family:"Noto Kufi Arabic","Noto Sans Arabic",Arial,sans-serif}
+.wb{border:2px solid #000; padding:0; overflow:hidden}
+.wb-head{display:flex; align-items:center; gap:10px; padding:8px 10px; border-bottom:2px solid #000}
+.wb-head .wb-logo{width:78px; height:44px; object-fit:contain}
+.wb-head .wb-brand{flex:1; min-width:0}
+.wb-head .wb-brand b{display:block; font-size:19px; font-weight:800; line-height:1.2}
+.wb-head .wb-brand span{display:block; font-size:10.5px; line-height:1.35}
+.wb-head .wb-kind{font-size:12px; font-weight:800; border:2px solid #000; border-radius:6px; padding:4px 8px; text-align:center; line-height:1.2}
+.wb-num{display:flex; align-items:center; gap:10px; padding:7px 10px; border-bottom:2px solid #000; background:#f2f2f2}
+.wb-num .big{font-size:22px; font-weight:800; letter-spacing:.5px; font-variant-numeric:tabular-nums}
+.wb-num .lbl{font-size:10px; font-weight:700}
+.wb-num .bc{margin-inline-start:auto; text-align:center}
+.wb-num .bc svg{display:block}
+.wb-num .bc small{display:block; font-size:9px; letter-spacing:1px}
+.wb-sec{padding:7px 10px; border-bottom:1px solid #000}
+.wb-sec.tight{padding:5px 10px}
+.wb-line{display:flex; gap:8px; font-size:12.5px; line-height:1.6}
+.wb-line .k{font-weight:800; min-width:64px}
+.wb-line .v{flex:1}
+.wb-grid2{display:grid; grid-template-columns:1fr 1fr; gap:2px 12px}
+.wb-cod{display:flex; align-items:center; gap:10px; padding:8px 10px; border-bottom:2px solid #000; background:#eee}
+.wb-cod .k{font-size:12px; font-weight:800}
+.wb-cod .v{margin-inline-start:auto; font-size:26px; font-weight:800; font-variant-numeric:tabular-nums; border:2px solid #000; border-radius:6px; padding:0 12px; background:#fff}
+.wb-items{width:100%; border-collapse:collapse; font-size:11.5px}
+.wb-items th,.wb-items td{border-top:1px solid #000; border-left:1px solid #000; padding:4px 6px; text-align:right}
+.wb-items th:first-child,.wb-items td:first-child{border-left:0}
+.wb-items thead th{background:#eee; font-weight:800; border-top:0}
+.wb-items td.num,.wb-items th.num{text-align:center; width:52px; font-variant-numeric:tabular-nums}
+.wb-items tfoot td{font-weight:800; background:#f7f7f7}
+.wb-notes{padding:7px 10px; border-top:2px solid #000; font-size:11.5px; min-height:34px}
+.wb-foot{display:flex; gap:12px; padding:8px 10px; border-top:2px solid #000; font-size:11px}
+.wb-foot div{flex:1}
+.wb-sign{border-top:1px dashed #000; margin-top:16px; padding-top:3px; text-align:center; font-size:10px}
+.wb-terms{padding:6px 10px; border-top:1px solid #000; font-size:9.5px; line-height:1.5; text-align:center}
+
+@media print{
+  html,body{background:#fff !important; color:#000 !important; padding:0 !important; margin:0 !important; min-height:0 !important}
+  header.top,nav.tabs,main,#modal,#toast,.noprint{display:none !important}
+  #printArea{display:block !important}
+  .sheet-paper{box-shadow:none; border:0; margin:0; padding:0}
+  .wb{page-break-inside:avoid; break-inside:avoid}
+  .pg + .pg{page-break-before:always; break-before:page}
+}
+</style>
+</head>
+<body>
+<header class="top noprint">
+  <div class="topin">
+    <img class="logo" src="logo.jpg" alt="شعار ترياق العود">
+    <div class="brand">
+      <b>ترياق العود</b>
+      <span class="syncdot off" id="syncDot" data-act="go" data-id="sync" style="cursor:pointer">○ على الجهاز</span>
+    </div>
+    <div class="top-actions">
+      <button class="iconbtn" id="btnNew" title="أوردر جديد">＋</button>
+      <button class="iconbtn" id="btnSettings" title="الإعدادات">⚙</button>
+    </div>
+  </div>
+</header>
+<nav class="tabs noprint"><div class="tabsin" id="tabs"></div></nav>
+<main id="app" class="noprint"></main>
+<div id="modal" class="modal hidden noprint"></div>
+<div id="toast"></div>
+<div id="printArea"></div>
+<script src="app.js"></script>
+</body>
+</html>
