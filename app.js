@@ -50,7 +50,7 @@ const SRC = { site: "من الموقع", direct: "مباشر", whatsapp: "وات
 function defSettings() {
   return {
     brand: "ترياق العود",
-    phone: "",
+    phone: "01270553838",
     phone2: "",
     address: "",
     web: "",
@@ -392,6 +392,8 @@ function vHome() {
     return false;
   }).slice(0, 6);
   const recent = all.slice(0, 5);
+  const lastB = Number(S.settings.lastBackup || 0);
+  const needBackup = all.length > 0 && (!lastB || Date.now() - lastB > 7 * 864e5);
   const codSum = all.filter(o => ["ready", "picked", "transit"].includes(o.status) && o.pay === "cod").reduce((a, o) => a + codOf(o), 0);
   return `
   <div class="phead">
@@ -404,6 +406,10 @@ function vHome() {
     <div class="kpi green" data-act="filter" data-f="delivered"><div class="lab">✓ تم التسليم</div><div class="val">${delivered.length}</div><div class="sub">الشهر ده</div></div>
     <div class="kpi red" data-act="filter" data-f="returned"><div class="lab">↩ مرتجعات</div><div class="val">${returned.length}</div><div class="sub">الشهر ده</div></div>
   </div>
+  ${needBackup ? `<div class="notice warn" style="margin-top:12px;align-items:center">
+    <span style="flex:1">عدّى أسبوع من غير نسخة احتياطية. نزّل نسخة من بياناتك عشان متضيعش لو حصل حاجة للموبايل.</span>
+    <button class="btn sm" data-act="export">⤓ نسخة</button>
+  </div>` : ""}
   ${need.length ? `<div class="card" style="margin-top:12px">
     <div class="card-h"><h3>محتاج متابعة</h3><span class="pill a">${need.length}</span></div>
     <div class="rows">${need.map(o => rowOrder(o, true)).join("")}</div>
@@ -942,6 +948,7 @@ function exportBackup() {
   a.download = "نسخة-أوردرات-" + today() + ".json";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  S.settings.lastBackup = Date.now(); save();
   toast("اتنزلت النسخة");
 }
 function importBackup(file) {
