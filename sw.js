@@ -11,11 +11,12 @@ self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;              /* السحابة بتروح للنت مباشرة */
   if (e.request.method !== "GET") return;
+  /* الشبكة الأول: أي تحديث للبرنامج بيوصل على طول، ولو مفيش نت بيرجع للنسخة المحفوظة */
   e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+    fetch(e.request).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
       return res;
-    }).catch(() => caches.match("./index.html")))
+    }).catch(() => caches.match(e.request).then(hit => hit || caches.match("./index.html")))
   );
 });
