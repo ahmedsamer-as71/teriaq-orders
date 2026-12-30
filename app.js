@@ -95,16 +95,21 @@ function logIt(text) {
 function yearOf(d) { return String(new Date(d).getFullYear()); }
 function makeNo(seq, year) {
   const s = S.settings;
+  const n = Number(seq);
+  const safe = isFinite(n) && n > 0 ? Math.floor(n) : 1;
   const parts = [];
   if (s.numPrefix) parts.push(s.numPrefix);
-  if (s.numYear) parts.push(String(year).slice(2));
-  parts.push(pad(seq, Math.max(1, Math.min(8, Number(s.numDigits) || 4))));
+  if (s.numYear) parts.push(String(Number(year) || new Date().getFullYear()).slice(2));
+  parts.push(pad(safe, Math.max(1, Math.min(8, Number(s.numDigits) || 4))));
   return parts.join("-");
 }
 function nextSeq(year) {
-  let max = Number(S.seq[year] || 0);
-  S.orders.forEach(o => { if (String(o.year) === String(year)) max = Math.max(max, Number(o.seq) || 0); });
-  return max + 1;
+  let max = Number(S.seq[year]) || 0;
+  if (!isFinite(max)) max = 0;
+  S.orders.forEach(o => {
+    if (String(o.year) === String(year)) { const q = Number(o.seq); if (isFinite(q) && q > max) max = q; }
+  });
+  return Math.floor(max) + 1;
 }
 
 /* ---------- حسابات الأوردر ---------- */
