@@ -637,7 +637,7 @@ function openForm(id) {
     </div>
     <div class="grid2">
       <label class="f"><span>حالة الأوردر</span><select id="f-status">${ST.map(s => `<option value="${s.k}" ${o.status === s.k ? "selected" : ""}>${s.ar}</option>`).join("")}</select></label>
-      <label class="f"><span>تاريخ الأوردر</span><input type="date" id="f-date" value="${String(o.at).slice(0, 10)}"></label>
+      <label class="f"><span>تاريخ الأوردر</span><input type="date" id="f-date" value="${dkey(o.at)}"></label>
     </div>
     <label class="f"><span>ملاحظات</span><textarea id="f-notes" placeholder="أي تفاصيل تخص الأوردر">${esc(o.notes || "")}</textarea></label>
     <div class="sheet-f">
@@ -674,7 +674,11 @@ function collectForm() {
   o.status = $("#f-status").value;
   o.notes = $("#f-notes").value.trim();
   const d = $("#f-date").value;
-  if (d) { const old = new Date(o.at); const nd = new Date(d + "T" + pad(old.getHours() || 10, 2) + ":" + pad(old.getMinutes() || 0, 2) + ":00"); if (!isNaN(nd)) o.at = nd.toISOString(); }
+  if (d && d !== dkey(o.at)) {
+    const old = new Date(o.at);
+    const nd = new Date(d + "T" + pad(old.getHours(), 2) + ":" + pad(old.getMinutes(), 2) + ":00");
+    if (!isNaN(nd)) o.at = nd.toISOString();
+  }
   return o;
 }
 function doSave(isNew) {
