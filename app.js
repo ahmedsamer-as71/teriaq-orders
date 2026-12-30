@@ -19,6 +19,7 @@ const nf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 const money = n => nf.format(r2(n));
 const pad = (n, w) => String(n).padStart(w, "0");
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1, 2) + "-" + pad(d.getDate(), 2); };
+const dkey = x => { const d = new Date(x); if (isNaN(d)) return ""; return d.getFullYear() + "-" + pad(d.getMonth() + 1, 2) + "-" + pad(d.getDate(), 2); };
 const d2 = x => { const d = new Date(x); if (isNaN(d)) return "—"; return pad(d.getDate(), 2) + "/" + pad(d.getMonth() + 1, 2) + "/" + d.getFullYear(); };
 const dt = x => { const d = new Date(x); if (isNaN(d)) return "—"; return d2(d) + " · " + pad(d.getHours(), 2) + ":" + pad(d.getMinutes(), 2); };
 const daysSince = x => Math.max(0, Math.floor((Date.now() - new Date(x).getTime()) / 86400000));
@@ -383,8 +384,8 @@ function lastMove(o) { const t = (o.track || []).slice(-1)[0]; return t ? t.at :
 /* ---------- الرئيسية ---------- */
 function vHome() {
   const all = sortedOrders();
-  const todayS = today();
-  const tOrders = all.filter(o => String(o.at).slice(0, 10) === todayS);
+  const todayS = dkey(new Date());
+  const tOrders = all.filter(o => dkey(o.at) === todayS);
   const month = new Date().getMonth();
   const yr = new Date().getFullYear();
   const inMonth = o => { const d = new Date(o.at); return d.getMonth() === month && d.getFullYear() === yr; };
@@ -439,7 +440,7 @@ function rowOrder(o, showDays) {
 
 /* ---------- الأوردرات ---------- */
 function matchOrder(o) {
-  if (filter === "today" && String(o.at).slice(0, 10) !== today()) return false;
+  if (filter === "today" && dkey(o.at) !== dkey(new Date())) return false;
   if (filter === "open" && !stOf(o.status).open) return false;
   if (["delivered", "returned", "canceled", "new", "prep", "ready", "picked", "transit"].includes(filter) && o.status !== filter) return false;
   const s = norm(q);
